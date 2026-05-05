@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit Converter | Umair Mehboob</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);min-height:100vh;padding:16px}
+.container{max-width:480px;margin:0 auto;background:#fff;border-radius:20px;box-shadow:0 20px 60px rgba(0,0,0,0.3);overflow:hidden}
+.header{background:linear-gradient(135deg,#1e40af 0%,#1e3a8a 100%);color:#fff;padding:24px;text-align:center}
+.header h1{font-size:1.6rem;margin-bottom:6px}
+.header p{opacity:0.9;font-size:0.9rem}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);background:#f1f5f9}
+.tab{padding:14px 8px;text-align:center;font-weight:600;font-size:0.8rem;cursor:pointer;border-bottom:3px solid transparent;transition:all 0.2s}
+.tab.active{background:#fff;border-bottom-color:#1e40af;color:#1e40af}
+.content{padding:24px}
+.converter{display:none}
+.converter.active{display:block}
+.input-group{margin-bottom:20px}
+label{font-size:0.85rem;font-weight:600;color:#475569;display:block;margin-bottom:8px}
+input,select{width:100%;padding:14px;border:2px solid #e2e8f0;border-radius:10px;font-size:1rem;background:#fff}
+input:focus,select:focus{border-color:#1e40af;outline:none;box-shadow:0 0 0 3px rgba(30,64,175,0.1)}
+.swap-btn{width:100%;padding:12px;background:#f1f5f9;border:2px solid #e2e8f0;border-radius:10px;font-weight:700;cursor:pointer;margin:10px 0;font-size:1.2rem}
+.swap-btn:active{transform:scale(0.98)}
+.result-box{background:#eff6ff;border:2px solid #3b82f6;border-radius:12px;padding:20px;text-align:center;margin-top:20px}
+.result-label{font-size:0.8rem;color:#1e40af;font-weight:600;margin-bottom:6px}
+.result-value{font-size:2rem;font-weight:700;color:#1e3a8a;word-break:break-all}
+.result-unit{font-size:1rem;color:#64748b;margin-top:4px}
+.copy-btn{width:100%;padding:12px;background:#10b981;color:#fff;border:none;border-radius:10px;font-weight:700;margin-top:12px;cursor:pointer}
+.copy-btn:active{transform:scale(0.98)}
+.credit{text-align:center;padding:16px;font-size:0.8rem;color:#94a3b8}
+.credit strong{color:#1e40af}
+.formula{font-size:0.75rem;color:#64748b;text-align:center;margin-top:8px}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>📏 Unit Converter Pro</h1>
+    <p>Fast & Accurate Conversions</p>
+  </div>
+
+  <div class="tabs">
+    <div class="tab active" onclick="showTab('length')">Length</div>
+    <div class="tab" onclick="showTab('weight')">Weight</div>
+    <div class="tab" onclick="showTab('temp')">Temp</div>
+    <div class="tab" onclick="showTab('currency')">Money</div>
+  </div>
+
+  <div class="content">
+    <!-- LENGTH CONVERTER -->
+    <div id="length" class="converter active">
+      <div class="input-group">
+        <label>From</label>
+        <input type="number" id="lengthFrom" value="1" oninput="convertLength()">
+        <select id="lengthFromUnit" onchange="convertLength()">
+          <option value="mm">Millimeter (mm)</option>
+          <option value="cm">Centimeter (cm)</option>
+          <option value="m" selected>Meter (m)</option>
+          <option value="km">Kilometer (km)</option>
+          <option value="inch">Inch (in)</option>
+          <option value="ft">Feet (ft)</option>
+          <option value="yard">Yard (yd)</option>
+          <option value="mile">Mile (mi)</option>
+        </select>
+      </div>
+
+      <button class="swap-btn" onclick="swapLength()">⇅ Swap</button>
+
+      <div class="input-group">
+        <label>To</label>
+        <select id="lengthToUnit" onchange="convertLength()">
+          <option value="mm">Millimeter (mm)</option>
+          <option value="cm">Centimeter (cm)</option>
+          <option value="m">Meter (m)</option>
+          <option value="km">Kilometer (km)</option>
+          <option value="inch">Inch (in)</option>
+          <option value="ft" selected>Feet (ft)</option>
+          <option value="yard">Yard (yd)</option>
+          <option value="mile">Mile (mi)</option>
+        </select>
+      </div>
+
+      <div class="result-box">
+        <div class="result-label">Result</div>
+        <div class="result-value" id="lengthResult">3.28084</div>
+        <div class="result-unit" id="lengthResultUnit">Feet (ft)</div>
+      </div>
+      <button class="copy-btn" onclick="copyResult('lengthResult')">📋 Copy Result</button>
+    </div>
+
+    <!-- WEIGHT CONVERTER -->
+    <div id="weight" class="converter">
+      <div class="input-group">
+        <label>From</label>
+        <input type="number" id="weightFrom" value="1" oninput="convertWeight()">
+        <select id="weightFromUnit" onchange="convertWeight()">
+          <option value="mg">Milligram (mg)</option>
+          <option value="g">Gram (g)</option>
+          <option value="kg" selected>Kilogram (kg)</option>
+          <option value="ton">Ton</option>
+          <option value="lb">Pound (lb)</option>
+          <option value="oz">Ounce (oz)</option>
+          <option value="tola">Tola</option>
+          <option value="seer">Seer</option>
+        </select>
+      </div>
+
+      <button class="swap-btn" onclick="swapWeight()">⇅ Swap</button>
+
+      <div class="input-group">
+        <label>To</label>
+        <select id="weightToUnit" onchange="convertWeight()">
+          <option value="mg">Milligram (mg)</option>
+          <option value="g">Gram (g)</option>
+          <option value="kg">Kilogram (kg)</option>
+          <option value="ton">Ton</option>
+          <option value="lb" selected>Pound (lb)</option>
+          <option value="oz">Ounce (oz)</option>
+          <option value="tola">Tola</option>
+          <option value="seer">Seer</option>
+        </select>
+      </div>
+
+      <div class="result-box">
+        <div class="result-label">Result</div>
+        <div class="result-value" id="weightResult">2.20462</div>
+        <div class="result-unit" id="weightResultUnit">Pound (lb)</div>
+      </div>
+      <button class="copy-btn" onclick="copyResult('weightResult')">📋 Copy Result</button>
+    </div>
+
+    <!-- TEMPERATURE CONVERTER -->
+    <div id="temp" class="converter">
+      <div class="input-group">
+        <label>From</label>
+        <input type="number" id="tempFrom" value="0" oninput="convertTemp()">
+        <select id="tempFromUnit" onchange="convertTemp()">
+          <option value="c" selected>Celsius (°C)</option>
+          <option value="f">Fahrenheit (°F)</option>
+          <option value="k">Kelvin (K)</option>
+        </select>
+      </div>
+
+      <button class="swap-btn" onclick="swapTemp()">⇅ Swap</button>
+
+      <div class="input-group">
+        <label>To</label>
+        <select id="tempToUnit" onchange="convertTemp()">
+          <option value="c">Celsius (°C)</option>
+          <option value="f" selected>Fahrenheit (°F)</option>
+          <option value="k">Kelvin (K)</option>
+        </select>
+      </div>
+
+      <div class="result-box">
+        <div class="result-label">Result</div>
+        <div class="result-value" id="tempResult">32</div>
+        <div class="result-unit" id="tempResultUnit">Fahrenheit (°F)</div>
+      </div>
+      <button class="copy-btn" onclick="copyResult('tempResult')">📋 Copy Result</button>
+      <div class="formula" id="tempFormula">Formula: (°C × 9/5) + 32</div>
+    </div>
+
+    <!-- CURRENCY CONVERTER -->
+    <div id="currency" class="converter">
+      <div class="input-group">
+        <label>From</label>
+        <input type="number" id="currFrom" value="1" oninput="convertCurrency()">
+        <select id="currFromUnit" onchange="convertCurrency()">
+          <option value="usd" selected>US Dollar (USD)</option>
+          <option value="pkr">Pakistani Rupee (PKR)</option>
+          <option value="inr">Indian Rupee (INR)</option>
+          <option value="eur">Euro (EUR)</option>
+          <option value="gbp">British Pound (GBP)</option>
+          <option value="aed">UAE Dirham (AED)</option>
+          <option value="sar">Saudi Riyal (SAR)</option>
+        </select>
+      </div>
+
+      <button class="swap-btn" onclick="swapCurrency()">⇅ Swap</button>
+
+      <div class="input-group">
+        <label>To</label>
+        <select id="currToUnit" onchange="convertCurrency()">
+          <option value="usd">US Dollar (USD)</option>
+          <option value="pkr" selected>Pakistani Rupee (PKR)</option>
+          <option value="inr">Indian Rupee (INR)</option>
+          <option value="eur">Euro (EUR)</option>
+          <option value="gbp">British Pound (GBP)</option>
+          <option value="aed">UAE Dirham (AED)</option>
+          <option value="sar">Saudi Riyal (SAR)</option>
+        </select>
+      </div>
+
+      <div class="result-box">
+        <div class="result-label">Result</div>
+        <div class="result-value" id="currResult">280.50</div>
+        <div class="result-unit" id="currResultUnit">PKR</div>
+      </div>
+      <button class="copy-btn" onclick="copyResult('currResult')">📋 Copy Result</button>
+      <div class="formula">*Rates are approximate. Update May 2026</div>
+    </div>
+  </div>
+
+  <div class="credit">Made by <strong>Umair Mehboob</strong></div>
+</div>
+
+<script>
+// Conversion factors to base unit
+var lengthUnits = {mm:0.001,cm:0.01,m:1,km:1000,inch:0.0254,ft:0.3048,yard:0.9144,mile:1609.34};
+var weightUnits = {mg:0.000001,g:0.001,kg:1,ton:1000,lb:0.453592,oz:0.0283495,tola:0.011664,seer:0.9331};
+var currencyRates = {usd:1,pkr:280.5,inr:83.2,eur:0.92,gbp:0.79,aed:3.67,sar:3.75}; // May 2026 approx
+
+function showTab(tab){
+  document.querySelectorAll('.converter').forEach(c=>c.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById(tab).classList.add('active');
+  event.target.classList.add('active');
+}
+
+function convertLength(){
+  var val = parseFloat(document.getElementById('lengthFrom').value) || 0;
+  var from = document.getElementById('lengthFromUnit').value;
+  var to = document.getElementById('lengthToUnit').value;
+  var result = (val * lengthUnits[from]) / lengthUnits[to];
+  document.getElementById('lengthResult').textContent = formatNum(result);
+  document.getElementById('lengthResultUnit').textContent = document.getElementById('lengthToUnit').selectedOptions[0].text;
+}
+
+function swapLength(){
+  var from = document.getElementById('lengthFromUnit').value;
+  var to = document.getElementById('lengthToUnit').value;
+  document.getElementById('lengthFromUnit').value = to;
+  document.getElementById('lengthToUnit').value = from;
+  convertLength();
+}
+
+function convertWeight(){
+  var val = parseFloat(document.getElementById('weightFrom').value) || 0;
+  var from = document.getElementById('weightFromUnit').value;
+  var to = document.getElementById('weightToUnit').value;
+  var result = (val * weightUnits[from]) / weightUnits[to];
+  document.getElementById('weightResult').textContent = formatNum(result);
+  document.getElementById('weightResultUnit').textContent = document.getElementById('weightToUnit').selectedOptions[0].text;
+}
+
+function swapWeight(){
+  var from = document.getElementById('weightFromUnit').value;
+  var to = document.getElementById('weightToUnit').value;
+  document.getElementById('weightFromUnit').value = to;
+  document.getElementById('weightToUnit').value = from;
+  convertWeight();
+}
+
+function convertTemp(){
+  var val = parseFloat(document.getElementById('tempFrom').value) || 0;
+  var from = document.getElementById('tempFromUnit').value;
+  var to = document.getElementById('tempToUnit').value;
+  var result, formula;
+
+  // Convert to Celsius first
+  var c = val;
+  if(from==='f') c = (val-32)*5/9;
+  else if(from==='k') c = val-273.15;
+
+  // Convert from Celsius to target
+  if(to==='c'){result=c;formula='No conversion needed';}
+  else if(to==='f'){result=c*9/5+32;formula='Formula: (°C × 9/5) + 32';}
+  else if(to==='k'){result=c+273.15;formula='Formula: °C + 273.15';}
+
+  document.getElementById('tempResult').textContent = formatNum(result);
+  document.getElementById('tempResultUnit').textContent = document.getElementById('tempToUnit').selectedOptions[0].text;
+  document.getElementById('tempFormula').textContent = formula;
+}
+
+function swapTemp(){
+  var from = document.getElementById('tempFromUnit').value;
+  var to = document.getElementById('tempToUnit').value;
+  document.getElementById('tempFromUnit').value = to;
+  document.getElementById('tempToUnit').value = from;
+  convertTemp();
+}
+
+function convertCurrency(){
+  var val = parseFloat(document.getElementById('currFrom').value) || 0;
+  var from = document.getElementById('currFromUnit').value;
+  var to = document.getElementById('currToUnit').value;
+  var result = (val / currencyRates[from]) * currencyRates[to];
+  document.getElementById('currResult').textContent = formatNum(result);
+  document.getElementById('currResultUnit').textContent = to.toUpperCase();
+}
+
+function swapCurrency(){
+  var from = document.getElementById('currFromUnit').value;
+  var to = document.getElementById('currToUnit').value;
+  document.getElementById('currFromUnit').value = to;
+  document.getElementById('currToUnit').value = from;
+  convertCurrency();
+}
+
+function formatNum(num){
+  if(num===0) return '0';
+  if(Math.abs(num)<0.0001) return num.toExponential(4);
+  if(Math.abs(num)>=1000000) return num.toExponential(4);
+  return parseFloat(num.toFixed(6)).toString();
+}
+
+function copyResult(id){
+  var text = document.getElementById(id).textContent;
+  navigator.clipboard.writeText(text).then(function(){
+    var btn = event.target;
+    var old = btn.textContent;
+    btn.textContent = '✅ Copied!';
+    setTimeout(function(){btn.textContent=old},1500);
+  });
+}
+
+// Init
+convertLength();
+convertWeight();
+convertTemp();
+convertCurrency();
+</script>
+</body>
+        </html>
